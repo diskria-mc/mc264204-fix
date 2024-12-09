@@ -15,11 +15,11 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class LivingEntityMixin {
 
     @WrapOperation(
-        method = "damage",
+        method = "becomeAngry",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/damage/DamageSource;isIn(Lnet/minecraft/registry/tag/TagKey;)Z",
-            ordinal = 5
+            ordinal = 0
         )
     )
     private boolean skipNoAngerCheckForPlayer(
