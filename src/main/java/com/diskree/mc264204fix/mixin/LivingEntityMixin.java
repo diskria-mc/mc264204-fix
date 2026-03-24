@@ -2,12 +2,11 @@ package com.diskree.mc264204fix.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageType;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.server.network.ServerPlayerEntity;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -15,22 +14,20 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class LivingEntityMixin {
 
     @WrapOperation(
-        method = "becomeAngry",
+        method = "resolveMobResponsibleForDamage",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/entity/damage/DamageSource;isIn(Lnet/minecraft/registry/tag/TagKey;)Z",
+            target = "Lnet/minecraft/world/damagesource/DamageSource;is(Lnet/minecraft/tags/TagKey;)Z",
             ordinal = 0
         )
     )
     private boolean skipNoAngerCheckForPlayer(
-        DamageSource damageSource,
-        TagKey<DamageType> tag,
-        @NotNull Operation<Boolean> original
+        DamageSource source, TagKey<DamageType> tagKey, Operation<Boolean> original
     ) {
         LivingEntity livingEntity = (LivingEntity) (Object) this;
-        if (livingEntity instanceof ServerPlayerEntity) {
+        if (livingEntity instanceof ServerPlayer) {
             return false;
         }
-        return original.call(damageSource, tag);
+        return original.call(source, tagKey);
     }
 }
