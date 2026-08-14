@@ -1,4 +1,4 @@
-package com.diskree.mc264204fix.mixin;
+package io.github.diskria.mc264204fix.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -22,12 +22,12 @@ public abstract class LivingEntityMixin {
         )
     )
     private boolean skipNoAngerCheckForPlayer(
-        DamageSource source, TagKey<DamageType> tagKey, Operation<Boolean> original
+        DamageSource source, TagKey<DamageType> tag, Operation<Boolean> original
     ) {
         LivingEntity livingEntity = (LivingEntity) (Object) this;
         if (livingEntity instanceof ServerPlayer) {
             return false;
         }
-        return original.call(source, tagKey);
+        return original.call(source, tag);
     }
 }

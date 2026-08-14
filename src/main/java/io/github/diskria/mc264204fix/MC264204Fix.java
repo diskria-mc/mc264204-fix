@@ -1,4 +1,4 @@
-package com.diskree.mc264204fix;
+package io.github.diskria.mc264204fix;
 
 import net.fabricmc.api.ModInitializer;
 

@@ -15,7 +15,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.diskree.mc264204fix.MC264204Fix"
+          "io.github.diskria.mc264204fix.MC264204Fix"
 		]
 	},
 	"mixins": [
